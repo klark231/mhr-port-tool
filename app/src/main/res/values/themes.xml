@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.MhrPort" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+    </style>
+    <color name="window_bg">#FFF8F4</color>
+    <color name="ic_launcher_background">#7A1E12</color>
+</resources>

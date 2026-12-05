@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- a pak: a crate -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M54,30l22,11v26l-22,11l-22,-11v-26z M54,36.5l-15.5,7.75l15.5,7.75l15.5,-7.75z M37,48.6v15.8l15,7.5v-15.8z M56,56.1v15.8l15,-7.5v-15.8z" />
+    <!-- the arrow into it -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M51,18h6v9h5l-8,8l-8,-8h5z" />
+</vector>
