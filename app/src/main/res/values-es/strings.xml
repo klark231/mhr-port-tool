@@ -124,4 +124,20 @@
     <string name="err_cancelled">Detenido.</string>
     <string name="err_io">No se pudo leer o escribir un archivo: %1$s</string>
     <string name="err_memory">No hay memoria suficiente para este mod.</string>
+    <string name="names_lang">es</string>
+    <string name="type_GreatSword">Gran espada</string>
+    <string name="type_LongSword">Espada larga</string>
+    <string name="type_ShortSword">Espada y escudo</string>
+    <string name="type_DualBlades">Espadas dobles</string>
+    <string name="type_Hammer">Martillo</string>
+    <string name="type_Horn">Cornamusa</string>
+    <string name="type_Lance">Lanza</string>
+    <string name="type_GunLance">Lanza pistola</string>
+    <string name="type_SlashAxe">Hacha espada</string>
+    <string name="type_ChargeAxe">Hacha cargada</string>
+    <string name="type_InsectGlaive">Glaive insecto</string>
+    <string name="type_LightBowgun">Ballesta ligera</string>
+    <string name="type_HeavyBowgun">Ballesta pesada</string>
+    <string name="type_Bow">Arco</string>
+    <string name="type_Insect">Kinsecto</string>
 </resources>

@@ -76,6 +76,7 @@ public final class Tests {
                 if (print) System.out.println("        EXPECTED.put(\"" + name + "\", \"" + h + "\");");
                 else bad += check(name, h, EXPECTED.get(name));
             }
+            if (!print) bad += names();
             File rar = new File(System.getProperty("rar", "core/test/sample.rar"));
             File dest = new File(root, "rar");
             Rar5.extract(rar, dest);
@@ -89,6 +90,27 @@ public final class Tests {
             System.out.println(bad == 0 ? "all passed" : bad + " failed");
             if (bad != 0) System.exit(1);
         }
+    }
+
+    /** Translated names replace the English ones by enum number, and both can be searched */
+    static int names() throws IOException {
+        Weapons w;
+        try (java.io.InputStream in = new java.io.FileInputStream("app/src/main/assets/weapons.txt")) {
+            w = Weapons.load(in);
+        }
+        String txt = "# test\n@GreatSword\n0\tEspada Cazadora I\tEspada cazadora I\t破坏者大剑Ⅰ\t破壞者大劍Ⅰ\n"
+            + "1\tHoja Cazadora\t\t破坏者大刀\t\n@Nothing\n3\tx\ty\tz\tw\n";
+        w.loadNames(new java.io.ByteArrayInputStream(txt.getBytes(StandardCharsets.UTF_8)), 2);
+        Weapons.Model m = w.model("Great Sword", "024");
+        boolean ok = m != null && m.names.contains("Buster Sword I") && m.labels.contains("破坏者大剑Ⅰ")
+            && m.labels.contains("破坏者大刀") && m.labels.size() == m.names.size()
+            && w.search("Great Sword", "破坏者").contains(m) && w.search("Great Sword", "buster sword").contains(m)
+            && w.search("Great Sword", "081").size() > 0;
+        // a column left empty keeps the English name
+        w.loadNames(new java.io.ByteArrayInputStream(txt.getBytes(StandardCharsets.UTF_8)), 1);
+        ok &= m != null && m.labels.contains("Espada cazadora I") && m.labels.contains("Buster Blade");
+        System.out.println((ok ? "ok    " : "FAIL  ") + "names" + (ok || m == null ? "" : "  " + m.names + " " + m.labels));
+        return ok ? 0 : 1;
     }
 
     static int check(String name, String got, String want) {

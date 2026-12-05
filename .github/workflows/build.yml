@@ -33,6 +33,10 @@ jobs:
       - name: Test porter
         run: sh core/test/run_tests.sh
 
+      # weapon names in Spanish and Chinese from the game's own text; without them the app shows English
+      - name: Weapon names
+        run: python3 tools/weapon_names.py app/src/main/assets/weapon_names.txt || echo "::warning::weapon names not fetched, the APK has English names only"
+
       - name: Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

@@ -134,4 +134,22 @@ T = {
 "err_cancelled": "已停止。",
 "err_io": "无法读取或写入文件：%1$s",
 "err_memory": "内存不足，无法处理该模组。",
+
+# weapon names in the picker follow this: the game has no Indonesian, so English there (not translated text)
+"names_lang": "zh-CN",
+"type_GreatSword": "大剑",
+"type_LongSword": "太刀",
+"type_ShortSword": "单手剑",
+"type_DualBlades": "双剑",
+"type_Hammer": "大锤",
+"type_Horn": "狩猎笛",
+"type_Lance": "长枪",
+"type_GunLance": "铳枪",
+"type_SlashAxe": "斩击斧",
+"type_ChargeAxe": "充能斧",
+"type_InsectGlaive": "操虫棍",
+"type_LightBowgun": "轻弩",
+"type_HeavyBowgun": "重弩",
+"type_Bow": "弓",
+"type_Insect": "猎虫",
 }

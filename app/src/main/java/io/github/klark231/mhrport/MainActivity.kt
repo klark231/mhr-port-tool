@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        vm.useNamesFor(getString(R.string.names_lang), resources.configuration.locales[0])
         if (savedInstanceState == null) handle(intent)
         setContent { PortTheme(vm.theme, vm.dynamic) { PortApp(vm) } }
     }

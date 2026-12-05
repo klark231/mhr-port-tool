@@ -151,6 +151,14 @@ fun Section(title: String, icon: ImageVector, modifier: Modifier = Modifier, act
     }
 }
 
+/** A weapon type's name in the app's language (type_<folder> strings), the English one if there's none */
+@Composable
+fun typeLabel(t: Weapons.Type): String {
+    val ctx = LocalContext.current
+    val id = remember(t) { ctx.resources.getIdentifier("type_" + t.folder(), "string", ctx.packageName) }
+    return if (id != 0) stringResource(id) else t.name
+}
+
 @Composable
 fun Hint(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -217,7 +225,7 @@ private fun ModCard(vm: AppViewModel, choose: () -> Unit) {
                 val t = vm.typeOf(w)
                 val m = t?.let { vm.weapons.model(it.name, w.id) }
                 Text(
-                    if (t != null && m != null) stringResource(R.string.mod_weapon, t.name, w.id, m.names.firstOrNull() ?: "?")
+                    if (t != null && m != null) stringResource(R.string.mod_weapon, typeLabel(t), w.id, m.labels.firstOrNull() ?: "?")
                     else stringResource(R.string.mod_weapon_unknown, w.toString()),
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -273,7 +281,7 @@ private fun LayerCard(vm: AppViewModel, a: Porter.Analysis, pick: () -> Unit) {
             }
             HorizontalDivider()
         }
-        if (src != null && t != null) Hint(stringResource(R.string.layer_replaces, src.id, t.name))
+        if (src != null && t != null) Hint(stringResource(R.string.layer_replaces, src.id, typeLabel(t)))
         else Hint(stringResource(R.string.layer_help))
         val tgt = vm.target
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -281,8 +289,8 @@ private fun LayerCard(vm: AppViewModel, a: Porter.Analysis, pick: () -> Unit) {
                 Text(stringResource(R.string.layer_none), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             } else {
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.layer_selected, tgt.type, tgt.number), style = MaterialTheme.typography.titleSmall)
-                    Hint(tgt.names.joinToString(" / "), Modifier)
+                    Text(stringResource(R.string.layer_selected, vm.weapons.type(tgt.type)?.let { typeLabel(it) } ?: tgt.type, tgt.number), style = MaterialTheme.typography.titleSmall)
+                    Hint(tgt.labels.joinToString(" / "), Modifier)
                 }
                 IconButton(onClick = { vm.target = null; vm.resetResult() }, enabled = !vm.busy) { Icon(Icons.Default.Close, stringResource(R.string.clear)) }
             }
@@ -410,7 +418,7 @@ private fun WeaponPicker(vm: AppViewModel, onDismiss: () -> Unit, onPick: (Weapo
     var query by rememberSaveable { mutableStateOf("") }
     val type = types[tab.coerceIn(types.indices)]
     val own = vm.typeOf(vm.source)
-    val list = remember(type, query) { vm.weapons.search(type.name, query.trim()).filter { !(type === own && it.number == vm.source?.id) } }
+    val list = remember(type, query, vm.namesVersion) { vm.weapons.search(type.name, query.trim()).filter { !(type === own && it.number == vm.source?.id) } }
     val state = rememberLazyListState()
     LaunchedEffect(type, query) { state.scrollToItem(0) }
 
@@ -429,7 +437,7 @@ private fun WeaponPicker(vm: AppViewModel, onDismiss: () -> Unit, onPick: (Weapo
                         types.forEachIndexed { i, t ->
                             Tab(tab == i, onClick = { tab = i }, text = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(t.name)
+                                    Text(typeLabel(t))
                                     if (t !== own) {
                                         Spacer(Modifier.width(6.dp))
                                         Icon(Icons.Default.Science, stringResource(R.string.picker_cross_tag), Modifier.size(16.dp))
@@ -456,7 +464,7 @@ private fun WeaponPicker(vm: AppViewModel, onDismiss: () -> Unit, onPick: (Weapo
                             leadingContent = {
                                 Text(m.number, style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.primary)
                             },
-                            headlineContent = { Text(m.names.joinToString(" / "), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                            headlineContent = { Text(m.labels.joinToString(" / "), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                             supportingContent = {
                                 Column {
                                     if (m.ids.isNotEmpty()) Text(m.ids.joinToString(" ") { "#$it" }, fontFamily = FontFamily.Monospace, maxLines = 1, overflow = TextOverflow.Ellipsis)

@@ -125,4 +125,20 @@
     <string name="err_cancelled">Stopped.</string>
     <string name="err_io">Couldn\'t read or write a file: %1$s</string>
     <string name="err_memory">Not enough memory for this mod.</string>
+    <string name="names_lang">en</string>
+    <string name="type_GreatSword">Great Sword</string>
+    <string name="type_LongSword">Long Sword</string>
+    <string name="type_ShortSword">Sword &amp; Shield</string>
+    <string name="type_DualBlades">Dual Blades</string>
+    <string name="type_Hammer">Hammer</string>
+    <string name="type_Horn">Hunting Horn</string>
+    <string name="type_Lance">Lance</string>
+    <string name="type_GunLance">Gunlance</string>
+    <string name="type_SlashAxe">Switch Axe</string>
+    <string name="type_ChargeAxe">Charge Blade</string>
+    <string name="type_InsectGlaive">Insect Glaive</string>
+    <string name="type_LightBowgun">Light Bowgun</string>
+    <string name="type_HeavyBowgun">Heavy Bowgun</string>
+    <string name="type_Bow">Bow</string>
+    <string name="type_Insect">Kinsect</string>
 </resources>

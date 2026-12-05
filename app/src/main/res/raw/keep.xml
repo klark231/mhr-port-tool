@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- log and error messages are looked up by the core's keys (Msg.kt): keep them through resource shrinking -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@string/log_*,@string/err_*,@string/open_failed,@string/save_failed,@string/photo_failed" />
+    tools:keep="@string/log_*,@string/err_*,@string/type_*,@string/open_failed,@string/save_failed,@string/photo_failed" />

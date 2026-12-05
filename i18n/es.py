@@ -134,4 +134,22 @@ T = {
 "err_cancelled": "Detenido.",
 "err_io": "No se pudo leer o escribir un archivo: %1$s",
 "err_memory": "No hay memoria suficiente para este mod.",
+
+# weapon names in the picker follow this: the game has no Indonesian, so English there (not translated text)
+"names_lang": "es",
+"type_GreatSword": "Gran espada",
+"type_LongSword": "Espada larga",
+"type_ShortSword": "Espada y escudo",
+"type_DualBlades": "Espadas dobles",
+"type_Hammer": "Martillo",
+"type_Horn": "Cornamusa",
+"type_Lance": "Lanza",
+"type_GunLance": "Lanza pistola",
+"type_SlashAxe": "Hacha espada",
+"type_ChargeAxe": "Hacha cargada",
+"type_InsectGlaive": "Glaive insecto",
+"type_LightBowgun": "Ballesta ligera",
+"type_HeavyBowgun": "Ballesta pesada",
+"type_Bow": "Arco",
+"type_Insect": "Kinsecto",
 }

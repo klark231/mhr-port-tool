@@ -124,4 +124,20 @@
     <string name="err_cancelled">已停止。</string>
     <string name="err_io">无法读取或写入文件：%1$s</string>
     <string name="err_memory">内存不足，无法处理该模组。</string>
+    <string name="names_lang">zh-CN</string>
+    <string name="type_GreatSword">大剑</string>
+    <string name="type_LongSword">太刀</string>
+    <string name="type_ShortSword">单手剑</string>
+    <string name="type_DualBlades">双剑</string>
+    <string name="type_Hammer">大锤</string>
+    <string name="type_Horn">狩猎笛</string>
+    <string name="type_Lance">长枪</string>
+    <string name="type_GunLance">铳枪</string>
+    <string name="type_SlashAxe">斩击斧</string>
+    <string name="type_ChargeAxe">充能斧</string>
+    <string name="type_InsectGlaive">操虫棍</string>
+    <string name="type_LightBowgun">轻弩</string>
+    <string name="type_HeavyBowgun">重弩</string>
+    <string name="type_Bow">弓</string>
+    <string name="type_Insect">猎虫</string>
 </resources>

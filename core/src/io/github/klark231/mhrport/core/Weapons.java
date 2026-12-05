@@ -16,6 +16,7 @@ import java.util.TreeMap;
 /**
  * MH Rise / Sunbreak weapons by model number (weapons.txt: "@Type|enum prefix|Weapon ID base", then
  * "enum|model|name" rows). A model number is what a layered weapon's files are named for (Lan105).
+ * Names in other languages come from weapon_names.txt ({@link #loadNames}); English is the fallback.
  */
 public final class Weapons {
     public static final class Type {
@@ -39,6 +40,9 @@ public final class Weapons {
         public final String number;  // "105"
         public final List<String> names = new ArrayList<>();
         public final List<String> ids = new ArrayList<>();  // Weapon IDs, hex
+        /** names in the app's language, same order as names (English where there's no translation) */
+        public final List<String> labels = new ArrayList<>();
+        final List<Integer> enums = new ArrayList<>();
         String search = "";
 
         Model(String type, String number) {
@@ -57,9 +61,12 @@ public final class Weapons {
             return false;
         }
 
+        /** Name, model number or weapon ID, in English or the app's language, accents ignored */
         public boolean matches(String query) {
-            String q = ascii(query).toLowerCase(Locale.ROOT).trim();
-            return q.isEmpty() || search.contains(q);
+            String raw = query.toLowerCase(Locale.ROOT).trim();
+            if (raw.isEmpty()) return true;
+            String a = ascii(raw).trim();
+            return search.contains(raw) || (!a.isEmpty() && search.contains(a));
         }
     }
 
@@ -86,18 +93,67 @@ public final class Weapons {
                 final Type t = type;
                 Model m = byNumber.computeIfAbsent(f[1], k -> new Model(t.name, k));
                 m.names.add(f[2]);
+                m.labels.add(f[2]);
+                m.enums.add(e);
                 m.ids.add(String.format(Locale.ROOT, "%08X", t.base + e));
             }
         }
         if (type != null) type.models.addAll(byNumber.values());
-        for (Type t : w.types)
+        w.index();
+        return w;
+    }
+
+    private void index() {
+        for (Type t : types)
             for (Model m : t.models) {
                 StringBuilder s = new StringBuilder(m.number).append(' ').append(t.folder());
                 for (String n : m.names) s.append(' ').append(ascii(n));
+                for (String n : m.labels) s.append(' ').append(n).append(' ').append(ascii(n));
                 for (String id : m.ids) s.append(' ').append(id);
                 m.search = s.toString().toLowerCase(Locale.ROOT);
             }
-        return w;
+    }
+
+    /** Back to the English names */
+    public void clearNames() {
+        for (Type t : types)
+            for (Model m : t.models)
+                for (int i = 0; i < m.names.size(); i++) m.labels.set(i, m.names.get(i));
+        index();
+    }
+
+    /**
+     * Translated names (weapon_names.txt: "@Folder", then "enum TAB name TAB name..." rows, one column per language).
+     * column: which language column to use; empty cells keep the English name.
+     */
+    public void loadNames(InputStream in, int column) throws IOException {
+        Map<String, Map<Integer, String>> byFolder = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        Map<Integer, String> cur = null;
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            for (String line; (line = r.readLine()) != null; ) {
+                if (line.isEmpty() || line.startsWith("#")) continue;
+                if (line.startsWith("@")) {
+                    cur = byFolder.computeIfAbsent(line.substring(1).trim(), k -> new TreeMap<>());
+                    continue;
+                }
+                String[] f = line.split("\t", -1);
+                if (cur == null || f.length <= column + 1) continue;
+                String name = f[column + 1].trim();
+                try {
+                    if (!name.isEmpty()) cur.put(Integer.parseInt(f[0].trim()), name);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        for (Type t : types) {
+            Map<Integer, String> names = byFolder.get(t.folder());
+            for (Model m : t.models)
+                for (int i = 0; i < m.enums.size(); i++) {
+                    String n = names == null ? null : names.get(m.enums.get(i));
+                    m.labels.set(i, n != null ? n : m.names.get(i));
+                }
+        }
+        index();
     }
 
     public Type type(String name) {

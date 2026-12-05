@@ -22,7 +22,10 @@ the same as the original byte for byte; `core/test` checks that on every build.
 - Textures (`.tex.28`) are converted to the Switch layout. With the 2K limit on (default), textures over 2048
   lose their largest mip level instead of being re-encoded.
 - Save the `.pak` anywhere or share it straight to another app. The log shows every file and what happened to it.
-- English, Español, Bahasa Indonesia, 简体中文. Light / dark / wallpaper colours and your own background photo.
+- English, Español, Bahasa Indonesia, 简体中文. Weapon and weapon type names follow the app's language with the
+  game's own translations (Spanish: Spain or Latin America by your phone's region; Indonesian uses English, the
+  game has no Indonesian). CI fetches them from [MHRice](https://mhrise.mhrice.info) (`tools/weapon_names.py`).
+- Light / dark / wallpaper colours and your own background photo.
 
 ## Building
 

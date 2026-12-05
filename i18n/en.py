@@ -136,4 +136,22 @@ S = {
 "err_cancelled": "Stopped.",
 "err_io": "Couldn't read or write a file: %1$s",
 "err_memory": "Not enough memory for this mod.",
+
+# weapon names in the picker follow this: the game has no Indonesian, so English there (not translated text)
+"names_lang": "en",
+"type_GreatSword": "Great Sword",
+"type_LongSword": "Long Sword",
+"type_ShortSword": "Sword & Shield",
+"type_DualBlades": "Dual Blades",
+"type_Hammer": "Hammer",
+"type_Horn": "Hunting Horn",
+"type_Lance": "Lance",
+"type_GunLance": "Gunlance",
+"type_SlashAxe": "Switch Axe",
+"type_ChargeAxe": "Charge Blade",
+"type_InsectGlaive": "Insect Glaive",
+"type_LightBowgun": "Light Bowgun",
+"type_HeavyBowgun": "Heavy Bowgun",
+"type_Bow": "Bow",
+"type_Insect": "Kinsect",
 }

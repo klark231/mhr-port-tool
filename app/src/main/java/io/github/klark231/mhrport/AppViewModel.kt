@@ -31,6 +31,35 @@ import java.util.Locale
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     val prefs = Prefs(app)
     val weapons: Weapons by lazy { app.assets.open("weapons.txt").use { Weapons.load(it) } }
+
+    /** which weapon_names.txt column the names come from, -1 English; bumps namesVersion when it changes */
+    private var namesColumn = -1
+    var namesVersion by mutableIntStateOf(0)
+        private set
+
+    /**
+     * Weapon names follow the language the screen is in (the activity's resources, not the app's: the per-app
+     * language changes them without a new ViewModel). Spanish: Spain's names for es / es-ES, Latin American
+     * ones for any other region.
+     */
+    fun useNamesFor(lang: String, locale: Locale) {
+        val col = when (lang) {
+            "es" -> if (locale.country.isEmpty() || locale.country == "ES") 0 else 1
+            "zh-CN" -> 2
+            "zh-TW" -> 3
+            else -> -1
+        }
+        if (col == namesColumn) return
+        namesColumn = col
+        val app = getApplication<Application>()
+        try {
+            if (col < 0) weapons.clearNames()
+            else app.assets.open("weapon_names.txt").use { weapons.loadNames(it, col) }
+        } catch (_: IOException) {
+            weapons.clearNames()  // built without the names file: English
+        }
+        namesVersion++
+    }
     private val main = Handler(Looper.getMainLooper())
 
     // ---- settings ----
